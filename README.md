@@ -1,58 +1,53 @@
-Rodadura sobre plano inclinado
+🎯 Rodadura sobre plano inclinado
 
-Simulador interactivo que compara la rodadura de una esfera sólida y un
-cilindro sólido sobre un plano inclinado, calculando en vivo la velocidad
-final, el momento de inercia y el tiempo de recorrido a partir del modelo de
-conservación de energía mecánica.
+Simulador interactivo que compara la rodadura de una esfera sólida y un cilindro sólido sobre un plano inclinado, calculando en vivo la velocidad final, el momento de inercia y el tiempo de recorrido a partir del modelo de conservación de energía mecánica.
 
 ![Estado inicial](docs/images/screenshot-inicial.png)
 ![Animación](docs/images/screenshot-animando.png)
 ![Resultado final](docs/images/screenshot-final.png)
 
 
-Índice
-
-
-Demo
-Qué hace
-Modelo físico
-Stack técnico
-Estructura del proyecto
-Instalación y uso local
-Despliegue
-Notas para preguntas frecuentes
-
-
-
-Demo
-
-Estado inicialCarrera en cursoResultado finalMostrar imagenMostrar imagenMostrar imagen
-
-
 🔗 Demo en vivo: (agregar aquí el link una vez desplegado, ej. https://rodadura-app.vercel.app)
 
 
+🎬 Demo
+
+<table>
+  <tr>
+    <th>Estado inicial</th>
+    <th>Carrera en curso</th>
+    <th>Resultado final</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/screenshot-inicial.png" width="260"></td>
+    <td><img src="docs/images/screenshot-animando.png" width="260"></td>
+    <td><img src="docs/images/screenshot-final.png" width="260"></td>
+  </tr>
+</table>
 
 
-Qué hace
 
+
+⚙️ Qué hace
 
 Calcula en tiempo real, a partir de masa, radio, altura y gravedad:
+
 
 Momento de inercia I
 Velocidad final V
 Tiempo total de recorrido T
 
 
+Además:
 
-Anima ambos cuerpos rodando y girando físicamente sobre el plano — el
-ángulo de rotación no es decorativo, sale directo de θ = distancia / radio.
+
+Anima ambos cuerpos rodando y girando físicamente sobre el plano — el ángulo de rotación no es decorativo, sale directo de θ = distancia / radio.
 Sincroniza un punto en las gráficas de posición y velocidad con la animación.
 Permite cambiar la gravedad (Tierra / Luna / Marte) para comparar escenarios.
 
 
 
-Modelo físico
+🧮 Modelo físico
 
 Conservación de energía mecánica, con rodadura sin deslizamiento (v = ωR):
 
@@ -64,18 +59,15 @@ El momento de inercia depende de la geometría:
 
 CuerpoMomento de inerciaEsfera sólidaI = 2/5 m R²Cilindro sólidoI = 1/2 m R²
 
-Para la curva de posición Y(t) se asume aceleración constante a lo largo
-del plano (válido porque la componente del peso sobre el plano es constante):
+Para la curva de posición Y(t) se asume aceleración constante a lo largo del plano (válido porque la componente del peso sobre el plano es constante):
 
 v² = 2 a d   →   a = v² / (2d)
 Y(t) = ½ a t²
 
-El mismo criterio se usó para el ángulo de rotación visual de cada cuerpo:
-θ = Y(t) / R (arco recorrido entre radio) — por eso el cuerpo de menor
-radio gira visiblemente más rápido, es físicamente correcto.
+El mismo criterio se usó para el ángulo de rotación visual de cada cuerpo: θ = Y(t) / R (arco recorrido entre radio) — por eso el cuerpo de menor radio gira visiblemente más rápido, es físicamente correcto.
 
 
-Stack técnico
+🛠️ Stack técnico
 
 Backend
 
@@ -94,7 +86,7 @@ CSS con variables (sin framework), estilo "plano técnico de laboratorio"
 
 
 
-Estructura del proyecto
+📂 Estructura del proyecto
 
 rodadura-app/
 ├── backend/
