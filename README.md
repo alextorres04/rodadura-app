@@ -1,16 +1,30 @@
-🎯 Rodadura sobre plano inclinado
+# 🎯 Rodadura sobre plano inclinado
 
-Simulador interactivo que compara la rodadura de una esfera sólida y un cilindro sólido sobre un plano inclinado, calculando en vivo la velocidad final, el momento de inercia y el tiempo de recorrido a partir del modelo de conservación de energía mecánica.
+Simulador interactivo que compara la rodadura de una **esfera sólida** y un **cilindro sólido** sobre un plano inclinado, calculando en vivo la velocidad final, el momento de inercia y el tiempo de recorrido a partir del modelo de conservación de energía mecánica.
 
-![Estado inicial](docs/images/screenshot-inicial.png)
-![Animación](docs/images/screenshot-animando.png)
-![Resultado final](docs/images/screenshot-final.png)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
+🔗 **Demo en vivo:** _(agregar aquí el link una vez desplegado, ej. https://rodadura-app.vercel.app)_
 
-🔗 Demo en vivo: (agregar aquí el link una vez desplegado, ej. https://rodadura-app.vercel.app)
+---
 
+## 📑 Índice
 
-🎬 Demo
+- [Demo](#-demo)
+- [Qué hace](#-qué-hace)
+- [Modelo físico](#-modelo-físico)
+- [Stack técnico](#-stack-técnico)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Instalación y uso local](#-instalación-y-uso-local)
+- [Despliegue](#-despliegue)
+
+---
+
+## 🎬 Demo
 
 <table>
   <tr>
@@ -25,69 +39,71 @@ Simulador interactivo que compara la rodadura de una esfera sólida y un cilindr
   </tr>
 </table>
 
+---
 
-
-
-⚙️ Qué hace
+## ⚙️ Qué hace
 
 Calcula en tiempo real, a partir de masa, radio, altura y gravedad:
 
-
-Momento de inercia I
-Velocidad final V
-Tiempo total de recorrido T
-
+- **Momento de inercia** `I`
+- **Velocidad final** `V`
+- **Tiempo total de recorrido** `T`
 
 Además:
 
+- Anima ambos cuerpos rodando y girando físicamente sobre el plano — el ángulo de rotación no es decorativo, sale directo de `θ = distancia / radio`.
+- Sincroniza un punto en las gráficas de posición y velocidad con la animación.
+- Permite cambiar la gravedad (Tierra / Luna / Marte) para comparar escenarios.
 
-Anima ambos cuerpos rodando y girando físicamente sobre el plano — el ángulo de rotación no es decorativo, sale directo de θ = distancia / radio.
-Sincroniza un punto en las gráficas de posición y velocidad con la animación.
-Permite cambiar la gravedad (Tierra / Luna / Marte) para comparar escenarios.
+---
 
+## 🧮 Modelo físico
 
+Conservación de energía mecánica, con rodadura sin deslizamiento (`v = ωR`):
 
-🧮 Modelo físico
-
-Conservación de energía mecánica, con rodadura sin deslizamiento (v = ωR):
-
+```
 m g h = ½ m v² + ½ I ω²
 
 v = √( 2 g h / (1 + I / (m R²)) )
+```
 
 El momento de inercia depende de la geometría:
 
-CuerpoMomento de inerciaEsfera sólidaI = 2/5 m R²Cilindro sólidoI = 1/2 m R²
+| Cuerpo | Momento de inercia |
+|---|---|
+| Esfera sólida | `I = 2/5 m R²` |
+| Cilindro sólido | `I = 1/2 m R²` |
 
-Para la curva de posición Y(t) se asume aceleración constante a lo largo del plano (válido porque la componente del peso sobre el plano es constante):
+Para la curva de posición `Y(t)` se asume aceleración constante a lo largo del plano (válido porque la componente del peso sobre el plano es constante):
 
+```
 v² = 2 a d   →   a = v² / (2d)
 Y(t) = ½ a t²
+```
 
-El mismo criterio se usó para el ángulo de rotación visual de cada cuerpo: θ = Y(t) / R (arco recorrido entre radio) — por eso el cuerpo de menor radio gira visiblemente más rápido, es físicamente correcto.
+El mismo criterio se usó para el ángulo de rotación visual de cada cuerpo: `θ = Y(t) / R` (arco recorrido entre radio) — por eso el cuerpo de menor radio gira visiblemente más rápido, es físicamente correcto.
 
+---
 
-🛠️ Stack técnico
+## 🛠️ Stack técnico
 
-Backend
+**Backend**
 
+- [FastAPI](https://fastapi.tiangolo.com/) — API REST que expone los cálculos
+- [Pydantic](https://docs.pydantic.dev/) — validación de los parámetros de entrada
+- [Uvicorn](https://www.uvicorn.org/) — servidor ASGI
 
-FastAPI — API REST que expone los cálculos
-Pydantic — validación de los parámetros de entrada
-Uvicorn — servidor ASGI
+**Frontend**
 
+- React 18 + Vite
+- [Recharts](https://recharts.org/) — gráficas de posición y velocidad
+- CSS con variables (sin framework), estilo "plano técnico de laboratorio"
 
-Frontend
+---
 
+## 📂 Estructura del proyecto
 
-React 18 + Vite
-Recharts — gráficas de posición y velocidad
-CSS con variables (sin framework), estilo "plano técnico de laboratorio"
-
-
-
-📂 Estructura del proyecto
-
+```
 rodadura-app/
 ├── backend/
 │   ├── main.py            # endpoints /api/simulate y /api/compare
@@ -108,55 +124,55 @@ rodadura-app/
 │       └── utils/interp.js        # interpolación compartida
 │
 └── docs/                  # capturas usadas en este README
+```
 
+---
 
-Instalación y uso local
+## 🚀 Instalación y uso local
 
-Requisitos
+### Requisitos
 
+- Python 3.10+
+- Node.js 18+
 
-Python 3.10+
-Node.js 18+
+### 1. Backend
 
-
-1. Backend
-
-bashcd backend
+```bash
+cd backend
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
+```
 
-Verifica en http://localhost:8000/api/health → debe responder {"status":"ok"}.
+Verifica en [http://localhost:8000/api/health](http://localhost:8000/api/health) → debe responder `{"status":"ok"}`.
 
-2. Frontend
+### 2. Frontend
 
 En otra terminal:
 
-bashcd frontend
+```bash
+cd frontend
 npm install
 npm run dev
+```
 
-Abre http://localhost:5173.
+Abre [http://localhost:5173](http://localhost:5173).
 
+> Si el backend corre en otra URL, crea un archivo `.env` en `frontend/` con `VITE_API_URL=http://localhost:8000` apuntando a donde corresponda.
 
-Si el backend corre en otra URL, crea un archivo .env en frontend/ con
-VITE_API_URL=http://localhost:8000 apuntando a donde corresponda.
+---
 
+## ☁️ Despliegue
 
+| Parte | Servicio sugerido |
+|---|---|
+| Backend (FastAPI) | [Render](https://render.com) — free tier, detecta `requirements.txt` |
+| Frontend (React/Vite) | [Vercel](https://vercel.com) o [Netlify](https://netlify.com) |
 
+**Pasos generales:**
 
-Despliegue
-
-ParteServicio sugeridoBackend (FastAPI)Render — free tier, detecta requirements.txtFrontend (React/Vite)Vercel o Netlify
-
-Pasos generales:
-
-
-Desplegar backend/ en Render (build: pip install -r requirements.txt,
-start: uvicorn main:app --host 0.0.0.0 --port $PORT).
-Copiar la URL pública que da Render.
-Desplegar frontend/ en Vercel, configurando la variable de entorno
-VITE_API_URL con la URL del backend en Render.
-Actualizar allow_origins en backend/main.py con el dominio real del
-frontend en vez de "*".
+1. Desplegar `backend/` en Render (build: `pip install -r requirements.txt`, start: `uvicorn main:app --host 0.0.0.0 --port $PORT`).
+2. Copiar la URL pública que da Render.
+3. Desplegar `frontend/` en Vercel, configurando la variable de entorno `VITE_API_URL` con la URL del backend en Render.
+4. Actualizar `allow_origins` en `backend/main.py` con el dominio real del frontend en vez de `"*"`.
