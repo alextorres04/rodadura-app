@@ -1,0 +1,63 @@
+:root {
+  /* --- Color --- */
+  --paper: #eef2f0;
+  --paper-panel: #fbfcfb;
+  --ink: #16324f;
+  --ink-soft: #4c6479;
+  --ink-faint: #8a9aa8;
+  --grid-line: rgba(22, 50, 79, 0.09);
+  --hairline: rgba(22, 50, 79, 0.16);
+
+  --esfera: #b5541d;
+  --esfera-soft: rgba(181, 84, 29, 0.12);
+  --cilindro: #1f6f6b;
+  --cilindro-soft: rgba(31, 111, 107, 0.12);
+
+  --danger: #a13333;
+
+  /* --- Type --- */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--esfera-soft);
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
