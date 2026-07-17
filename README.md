@@ -1,96 +1,170 @@
-# Rodadura sobre plano inclinado — Simulador (React + FastAPI)
+Rodadura sobre plano inclinado
 
-Simulador interactivo que compara la rodadura de una **esfera solida** y un
-**cilindro solido** sobre un plano inclinado, calculando en vivo la velocidad
+Simulador interactivo que compara la rodadura de una esfera sólida y un
+cilindro sólido sobre un plano inclinado, calculando en vivo la velocidad
 final, el momento de inercia y el tiempo de recorrido a partir del modelo de
-conservacion de energia mecanica:
+conservación de energía mecánica.
 
-```
-m g h = 1/2 m v^2 + 1/2 I w^2      (w = v / R, rodadura sin deslizamiento)
-```
+![Estado inicial](docs/images/screenshot-inicial.png)
+![Animación](docs/images/screenshot-animando.png)
+![Resultado final](docs/images/screenshot-final.png)
 
-Incluye una animacion donde ambos cuerpos **giran fisicamente** segun su
-radio (a menor radio, mas vueltas por metro recorrido) y una grafica de
-posicion/velocidad con un punto sincronizado a la animacion.
 
-## Estructura
+Índice
 
-```
+
+Demo
+Qué hace
+Modelo físico
+Stack técnico
+Estructura del proyecto
+Instalación y uso local
+Despliegue
+Notas para preguntas frecuentes
+
+
+
+Demo
+
+Estado inicialCarrera en cursoResultado finalMostrar imagenMostrar imagenMostrar imagen
+
+
+🔗 Demo en vivo: (agregar aquí el link una vez desplegado, ej. https://rodadura-app.vercel.app)
+
+
+
+
+Qué hace
+
+
+Calcula en tiempo real, a partir de masa, radio, altura y gravedad:
+
+Momento de inercia I
+Velocidad final V
+Tiempo total de recorrido T
+
+
+
+Anima ambos cuerpos rodando y girando físicamente sobre el plano — el
+ángulo de rotación no es decorativo, sale directo de θ = distancia / radio.
+Sincroniza un punto en las gráficas de posición y velocidad con la animación.
+Permite cambiar la gravedad (Tierra / Luna / Marte) para comparar escenarios.
+
+
+
+Modelo físico
+
+Conservación de energía mecánica, con rodadura sin deslizamiento (v = ωR):
+
+m g h = ½ m v² + ½ I ω²
+
+v = √( 2 g h / (1 + I / (m R²)) )
+
+El momento de inercia depende de la geometría:
+
+CuerpoMomento de inerciaEsfera sólidaI = 2/5 m R²Cilindro sólidoI = 1/2 m R²
+
+Para la curva de posición Y(t) se asume aceleración constante a lo largo
+del plano (válido porque la componente del peso sobre el plano es constante):
+
+v² = 2 a d   →   a = v² / (2d)
+Y(t) = ½ a t²
+
+El mismo criterio se usó para el ángulo de rotación visual de cada cuerpo:
+θ = Y(t) / R (arco recorrido entre radio) — por eso el cuerpo de menor
+radio gira visiblemente más rápido, es físicamente correcto.
+
+
+Stack técnico
+
+Backend
+
+
+FastAPI — API REST que expone los cálculos
+Pydantic — validación de los parámetros de entrada
+Uvicorn — servidor ASGI
+
+
+Frontend
+
+
+React 18 + Vite
+Recharts — gráficas de posición y velocidad
+CSS con variables (sin framework), estilo "plano técnico de laboratorio"
+
+
+
+Estructura del proyecto
+
 rodadura-app/
-├── backend/          FastAPI (Python)
-│   ├── main.py        endpoints /api/simulate y /api/compare
-│   ├── physics.py      modelo fisico
+├── backend/
+│   ├── main.py            # endpoints /api/simulate y /api/compare
+│   ├── physics.py         # modelo físico (I, v, curva de posición)
 │   └── requirements.txt
-└── frontend/         React + Vite
-    └── src/
-        ├── App.jsx
-        ├── api.js               cliente HTTP hacia el backend
-        ├── components/
-        │   ├── ControlPanel.jsx  sliders de masa, radio, altura, distancia, g
-        │   ├── TrackAnimation.jsx animacion de la carrera (rotacion fisica)
-        │   ├── Charts.jsx        graficas posicion/velocidad (recharts)
-        │   ├── ReadoutBar.jsx    barra de resultados numericos
-        │   └── TitleBlock.jsx
-        ├── hooks/usePlayback.js  control de la animacion (requestAnimationFrame)
-        └── utils/interp.js       interpolacion compartida
-```
+│
+├── frontend/
+│   └── src/
+│       ├── App.jsx
+│       ├── api.js                 # cliente HTTP hacia el backend
+│       ├── components/
+│       │   ├── ControlPanel.jsx   # sliders de masa, radio, altura, g
+│       │   ├── TrackAnimation.jsx # animación con rotación física
+│       │   ├── Charts.jsx         # gráficas posición/velocidad
+│       │   ├── ReadoutBar.jsx     # barra de resultados numéricos
+│       │   └── TitleBlock.jsx
+│       ├── hooks/usePlayback.js   # control de animación (requestAnimationFrame)
+│       └── utils/interp.js        # interpolación compartida
+│
+└── docs/                  # capturas usadas en este README
 
-## Como correrlo (dos terminales)
 
-### 1. Backend (FastAPI)
+Instalación y uso local
 
-```bash
-cd backend
-python3 -m venv venv
-source venv/bin/activate        # En Windows: venv\Scripts\activate
+Requisitos
+
+
+Python 3.10+
+Node.js 18+
+
+
+1. Backend
+
+bashcd backend
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
 
-Verifica que responda en http://localhost:8000/api/health
+Verifica en http://localhost:8000/api/health → debe responder {"status":"ok"}.
 
-### 2. Frontend (React)
+2. Frontend
 
 En otra terminal:
 
-```bash
-cd frontend
+bashcd frontend
 npm install
 npm run dev
-```
 
-Abre http://localhost:5173 — el frontend ya esta configurado para hablar
-con el backend en `http://localhost:8000` (ver `src/api.js`). Si usas otro
-puerto o despliegas el backend en otro lugar, crea un archivo `.env` en
-`frontend/` con:
+Abre http://localhost:5173.
 
-```
-VITE_API_URL=http://localhost:8000
-```
 
-## Uso en la exposicion
+Si el backend corre en otra URL, crea un archivo .env en frontend/ con
+VITE_API_URL=http://localhost:8000 apuntando a donde corresponda.
 
-1. Mueve los sliders de masa/radio/altura y observa como cambian **al
-   instante** el momento de inercia, la velocidad final y el tiempo total
-   (los calculos corren en el backend con FastAPI, no estan hardcodeados).
-2. Pulsa **"Reproducir carrera"** para ver a la esfera y al cilindro rodar
-   y girar sobre el plano; el punto en las graficas de abajo se mueve en
-   sincronia con la animacion.
-3. Los valores por defecto (m, R, h) son los que usaste en el laboratorio
-   real (esfera: 0.014 kg / 0.009 m; cilindro: 0.010 kg / 0.011 m; h=0.37 m),
-   asi que al abrir la app ya replica tus resultados teoricos originales
-   (V esfera = 2.28 m/s, V cilindro = 2.20 m/s).
 
-## Notas para preguntas del profesor
 
-- La curva Y(t) se genera asumiendo aceleracion constante a lo largo del
-  plano: como `v^2 = 2 a d` (parte del reposo), se despeja
-  `a = v^2 / (2d)` con la `v` obtenida de la conservacion de energia, y
-  luego `Y(t) = 1/2 a t^2`. Esto es fisicamente equivalente al ajuste
-  cuadratico que se obtuvo antes con Tracker.
-- El angulo de rotacion visual de cada cuerpo se calcula como
-  `theta = distancia_recorrida / radio` (arco = radio x angulo), por eso
-  el cuerpo de menor radio gira mas rapido en la animacion — es real, no
-  decorativo.
-- CORS esta abierto (`allow_origins=["*"]`) porque es una demo local; en
-  produccion se restringiria al dominio del frontend.
+
+Despliegue
+
+ParteServicio sugeridoBackend (FastAPI)Render — free tier, detecta requirements.txtFrontend (React/Vite)Vercel o Netlify
+
+Pasos generales:
+
+
+Desplegar backend/ en Render (build: pip install -r requirements.txt,
+start: uvicorn main:app --host 0.0.0.0 --port $PORT).
+Copiar la URL pública que da Render.
+Desplegar frontend/ en Vercel, configurando la variable de entorno
+VITE_API_URL con la URL del backend en Render.
+Actualizar allow_origins en backend/main.py con el dominio real del
+frontend en vez de "*".
